@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+<h1>✨ My To-Do List</h1>
+
+<form action="/add" method="POST">
+
+<input
+type="text"
+name="task"
+placeholder="Enter your task..."
+required>
+
+<button>Add</button>
+
+</form>
+
+<ul>
+
+{% for task in tasks %}
+
+<li>
+
+<span class="{% if task.done %}done{% endif %}">
+{{ task.text }}
+</span>
+
+<div>
+
+<a href="/done/{{ loop.index0 }}">✔</a>
+
+<a href="/delete/{{ loop.index0 }}">🗑</a>
+
+</div>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+{% endblock %}
